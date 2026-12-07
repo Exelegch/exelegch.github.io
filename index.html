@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olatunde David Akanbi | Geospatial data science for agriculture and the environment</title>
+<meta name="description" content="Olatunde David Akanbi builds machine learning and geospatial tools that track how nutrients move through farms, watersheds and cities. Publications, software, datasets and teaching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EDF2EF;
+    --sheet: #FFFFFF;
+    --ink: #12343B;
+    --ink-soft: #4A6468;
+    --river: #1F6F8B;
+    --crop: #3F7D4E;
+    --soil: #B8862B;
+    --line: #C9D6D1;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Newsreader", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  a { color: var(--river); text-underline-offset: 0.18em; }
+  a:hover { color: var(--ink); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--soil); outline-offset: 3px; border-radius: 2px; }
+
+  .layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); max-width: 76rem; margin: 0 auto; }
+
+  /* side rail */
+  .rail { position: sticky; top: 0; align-self: start; height: 100vh; padding: 2.5rem 1.5rem 2rem 2rem; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+  .rail-name { font-family: var(--display); font-weight: 700; font-size: 1.15rem; line-height: 1.2; margin: 0 0 1.75rem; }
+  .rail-name a { color: inherit; text-decoration: none; }
+  .rail nav { display: flex; flex-direction: column; gap: 0.15rem; }
+  .rail nav a { font-family: var(--display); font-size: 0.98rem; color: var(--ink-soft); text-decoration: none; padding: 0.3rem 0 0.3rem 0.75rem; border-left: 3px solid transparent; }
+  .rail nav a:hover { color: var(--ink); }
+  .rail nav a.here { color: var(--ink); border-left-color: var(--crop); font-weight: 600; }
+  .rail-links { margin-top: auto; display: flex; flex-direction: column; gap: 0.3rem; font-family: var(--display); font-size: 0.92rem; }
+
+  main { padding: 0 2.5rem 5rem 3.5rem; min-width: 0; }
+
+  /* hero */
+  .hero { padding: 2.5rem 0 3rem; }
+  .field { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.5rem, 6.2vw, 4.75rem); line-height: 0.98; letter-spacing: -0.025em; margin: 2rem 0 1.25rem; max-width: 14ch; }
+  .lede { font-size: 1.4rem; line-height: 1.45; max-width: 36rem; margin: 0 0 1.25rem; }
+  .where { font-family: var(--display); font-size: 1rem; color: var(--ink-soft); margin: 0; max-width: 40rem; }
+  .field-note { font-family: var(--display); font-size: 0.82rem; color: var(--ink-soft); margin: 0.5rem 0 0; }
+
+  section { padding: 3rem 0 0; scroll-margin-top: 1rem; }
+  h2 { font-family: var(--display); font-weight: 700; font-size: 2rem; letter-spacing: -0.015em; line-height: 1.1; margin: 0 0 1.25rem; }
+  h3 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin: 2.25rem 0 0.75rem; color: var(--ink); }
+  p { max-width: 40rem; margin: 0 0 1rem; }
+
+  /* research threads */
+  .threads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+  .thread { background: var(--sheet); border-radius: 6px; padding: 1.4rem 1.4rem 1.2rem; border-top: 5px solid var(--crop); }
+  .thread:nth-child(2) { border-top-color: var(--river); }
+  .thread:nth-child(3) { border-top-color: var(--soil); }
+  .thread h3 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+  .thread p { font-size: 1.02rem; line-height: 1.5; margin: 0; }
+
+  /* publication lists */
+  .pubs { list-style: none; padding: 0; margin: 0; max-width: 46rem; }
+  .pubs li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0 1rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+  .pubs li:last-child { border-bottom: 1px solid var(--line); }
+  .yr { font-family: var(--display); font-weight: 600; font-size: 0.98rem; color: var(--ink-soft); padding-top: 0.12rem; }
+  .pubs .t { font-weight: 600; line-height: 1.35; display: block; }
+  .pubs .a { display: block; font-size: 1rem; color: var(--ink-soft); line-height: 1.45; margin-top: 0.15rem; }
+  .pubs .v { display: block; font-size: 1rem; line-height: 1.45; }
+  .pubs .v em { font-style: italic; }
+  .me { color: var(--ink); font-weight: 600; }
+  .note { font-family: var(--display); font-size: 0.85rem; background: #E3EEDD; color: #23512F; padding: 0.1rem 0.5rem; border-radius: 3px; white-space: nowrap; }
+
+  /* software */
+  .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .tool { background: var(--sheet); border-radius: 6px; padding: 1.4rem; }
+  .tool h3 { margin: 0 0 0.4rem; font-size: 1.3rem; }
+  .tool p { font-size: 1.02rem; line-height: 1.5; }
+  .tool .links { font-family: var(--display); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin: 0; }
+  .tool .kind { font-family: var(--display); font-size: 0.88rem; color: var(--ink-soft); margin: 0 0 0.6rem; }
+
+  .plain { list-style: none; padding: 0; margin: 0; max-width: 46rem; }
+  .plain li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 1rem; padding: 0.55rem 0; border-top: 1px solid var(--line); line-height: 1.45; }
+  .plain li:last-child { border-bottom: 1px solid var(--line); }
+  .plain .yr { padding-top: 0.08rem; }
+  .plain small { display: block; font-size: 0.98rem; color: var(--ink-soft); }
+
+  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-family: var(--display); font-size: 0.92rem; color: var(--ink-soft); }
+  footer p { max-width: none; }
+
+  @media (max-width: 860px) {
+    body { font-size: 1.06rem; }
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .rail { position: static; height: auto; padding: 1.25rem 1.25rem 0.75rem; border-right: 0; border-bottom: 1px solid var(--line); }
+    .rail-name { margin-bottom: 0.75rem; }
+    .rail nav { flex-direction: row; flex-wrap: wrap; gap: 0.1rem 1rem; }
+    .rail nav a { padding: 0.25rem 0; border-left: 0; }
+    .rail nav a.here { border-left: 0; }
+    .rail-links { flex-direction: row; flex-wrap: wrap; gap: 0.2rem 1rem; margin-top: 0.75rem; }
+    main { padding: 0 1.25rem 3.5rem; }
+    .hero { padding-top: 1.5rem; }
+    .lede { font-size: 1.22rem; }
+    .threads, .tools { grid-template-columns: minmax(0, 1fr); }
+    .pubs li { grid-template-columns: 2.9rem minmax(0, 1fr); gap: 0 0.75rem; }
+    .plain li { grid-template-columns: 5.2rem minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <header class="rail">
+    <p class="rail-name"><a href="#top">Olatunde David Akanbi</a></p>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#software">Software</a>
+      <a href="#datasets">Datasets</a>
+      <a href="#awards">Awards</a>
+      <a href="#teaching">Teaching and service</a>
+      <a href="#news">In the news</a>
+    </nav>
+    <div class="rail-links">
+      <a href="https://scholar.google.com/citations?user=FeTBLwkAAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0000-0001-7719-2619">ORCID</a>
+      <a href="https://github.com/Exelegch">GitHub</a>
+      <a href="https://linkedin.com/in/oakanbid">LinkedIn</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <div class="hero">
+      <svg class="field" id="field" viewBox="0 0 960 300" role="img" aria-label="A grid of coloured cells, like satellite pixels over farmland, with a river running through it"></svg>
+      <p class="field-note">An invented landscape, drawn the way a satellite sees one: every cell a pixel, coloured from bare soil to dense crop.</p>
+      <h1>Reading farmland from orbit</h1>
+      <p class="lede">I am Olatunde David Akanbi. I build machine learning and geospatial tools that track how nutrients move through farms, watersheds and cities, so that less of them is wasted.</p>
+      <p class="where">Doctoral researcher at the SDLE Research Center, Department of Materials Science and Engineering, Case Western Reserve University, with the NSF Engineering Research Center CASFER.</p>
+    </div>
+
+    <section id="research">
+      <h2>Research</h2>
+      <p>My work joins satellite imagery, sensor networks and climate records into one picture of an agricultural system, then uses that picture to predict where nutrients are in surplus, where they are needed, and how they could be moved between the two.</p>
+      <p>I publish the code and the data alongside the papers, following FAIR data principles, so other groups can check the results and build on them.</p>
+      <div class="threads">
+        <div class="thread">
+          <h3>Nutrient circularity</h3>
+          <p>The manureshed framework maps nitrogen and phosphorus from livestock and municipal wastewater across U.S. watersheds, and finds where surplus in one place can meet demand in another.</p>
+        </div>
+        <div class="thread">
+          <h3>Seeing crops and facilities</h3>
+          <p>Multi-resolution satellite data for daily crop monitoring, graph neural networks that forecast nutrient flows over terrain, and national-scale detection of animal feeding operations.</p>
+        </div>
+        <div class="thread">
+          <h3>Computing at scale</h3>
+          <p>Co-architect of CRADLE, a distributed Hadoop and HBase platform with GPU acceleration that supports petabyte-scale geospatial analysis for researchers at three universities.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+
+      <h3>Journal articles</h3>
+      <ul class="pubs">
+        <li><span class="yr">2026</span><div>
+          <a class="t" href="https://doi.org/10.1111/tgis.70409">Manureshed nutrient dynamics across the conterminous United States: three decades of agricultural flows and integration with municipal wastewater sources</a>
+          <span class="a"><span class="me">O. D. Akanbi</span>, V. S. Mandayam, A. Gupta, K. C. Flynn, J. M. Yarus, E. I. Barcelos, R. H. French</span>
+          <span class="v"><em>Transactions in GIS</em> 30(7), e70409</span></div></li>
+        <li><span class="yr">2026</span><div>
+          <a class="t" href="https://doi.org/10.21105/joss.09536">geospatialsuite: comprehensive geospatiotemporal analysis and multimodal integration toolkit for R</a>
+          <span class="a"><span class="me">O. D. Akanbi</span>, V. S. Mandayam, Y. Wu, J. M. Yarus, E. I. Barcelos, R. H. French</span>
+          <span class="v"><em>Journal of Open Source Software</em> 11(121), 9536</span></div></li>
+        <li><span class="yr">2026</span><div>
+          <a class="t" href="https://doi.org/10.1016/j.resconrec.2025.108697">Towards circular nutrient economies: an integrated manureshed framework for agricultural and municipal resource management</a>
+          <span class="a"><span class="me">O. D. Akanbi</span>, A. Gupta, V. S. Mandayam, K. C. Flynn, J. M. Yarus, E. I. Barcelos, R. H. French</span>
+          <span class="v"><em>Resources, Conservation and Recycling</em> 226, 108697</span></div></li>
+        <li><span class="yr">2026</span><div>
+          <a class="t" href="https://doi.org/10.1021/acsestengg.5c00743">Nutrient separation systems: current progress and future opportunities</a>
+          <span class="a">H. J. Choi and co-authors including <span class="me">O. D. Akanbi</span>; senior author M. C. Hatzell</span>
+          <span class="v"><em>ACS ES&amp;T Engineering</em> 6(2), 567&ndash;596</span></div></li>
+        <li><span class="yr">2025</span><div>
+          <a class="t" href="https://doi.org/10.1038/s41598-024-85050-3">Geospatial modeling of near subsurface temperatures of the contiguous United States for assessment of materials degradation</a>
+          <span class="a">J. E. Gordon, <span class="me">O. D. Akanbi</span>, D. C. Bhuvanagiri, H. E. Omodolor, V. Mandayam, R. H. French, J. M. Yarus, E. I. Barcelos</span>
+          <span class="v"><em>Scientific Reports</em> 15, 1053</span></div></li>
+        <li><span class="yr">2024</span><div>
+          <a class="t" href="https://doi.org/10.1007/s41651-023-00164-y">Integrating multiscale geospatial analysis for monitoring crop growth, nutrient distribution, and hydrological dynamics in large-scale agricultural systems</a>
+          <span class="a"><span class="me">O. D. Akanbi</span>, D. C. Bhuvanagiri, E. I. Barcelos, A. Nihar, B. Gonzalez Hernandez, J. M. Yarus, R. H. French</span>
+          <span class="v"><em>Journal of Geovisualization and Spatial Analysis</em> 8, 9</span></div></li>
+        <li><span class="yr">2024</span><div>
+          <a class="t" href="https://doi.org/10.1557/s43579-024-00616-6">Materials data science using CRADLE: a distributed, data-centric approach</a>
+          <span class="a">T. G. Ciardi, A. Nihar, R. Chawla, <span class="me">O. Akanbi</span>, P. K. Tripathi, Y. Wu, V. Chaudhary, R. H. French</span>
+          <span class="v"><em>MRS Communications</em> 14, 601&ndash;611</span></div></li>
+        <li><span class="yr">2022</span><div>
+          <a class="t" href="https://doi.org/10.51583/IJLTEMAS.2022.11901">Prediction of wine quality: comparing machine learning models in R programming</a>
+          <span class="a"><span class="me">O. D. Akanbi</span>, T. M. Faloni, S. Olaniyi</span>
+          <span class="v"><em>International Journal of Latest Technology in Engineering, Management &amp; Applied Science</em> 11(9), 1&ndash;6</span></div></li>
+        <li><span class="yr">2021</span><div>
+          <a class="t" href="https://doi.org/10.37421/2090-4886.2020.9.169">Design and implementation of mobile information system for Federal Road Safety Corps (FRSC) of Nigeria</a>
+          <span class="a"><span class="me">O. D. Akanbi</span>, O. Abegunde</span>
+          <span class="v"><em>International Journal of Sensor Networks and Data Communications</em> 9(1), 8</span></div></li>
+      </ul>
+
+      <h3>Conference papers</h3>
+      <ul class="pubs">
+        <li><span class="yr">2024</span><div>
+          <a class="t" href="https://doi.org/10.1109/BigData62323.2024.10825905">Integrating multimodal geospatiotemporal data for societal, economic, and environmental (SEE) analysis of large agricultural systems</a>
+          <span class="a"><span class="me">O. D. Akanbi</span>, J. Li, V. Mandayam, A. Nihar, Y. Wu, L. S. Bruckman, J. M. Yarus, E. I. Barcelos, R. H. French</span>
+          <span class="v"><em>IEEE International Conference on Big Data</em>, Washington, DC <span class="note">Best poster paper award</span></span></div></li>
+        <li><span class="yr">2024</span><div>
+          <a class="t" href="https://doi.org/10.1109/BigData62323.2024.10825210">Forecasting nutrient flows using terrain elevation-aware spatial-temporal graph neural networks</a>
+          <span class="a">J. Li, Y. Wu, A. H. Bradley, <span class="me">O. Akanbi</span>, E. I. Barcelos, L. S. Bruckman, R. H. French</span>
+          <span class="v"><em>IEEE International Conference on Big Data</em>, 8748&ndash;8750</span></div></li>
+        <li><span class="yr">2023</span><div>
+          <a class="t" href="https://doi.org/10.1109/HiPC58850.2023.00041">Accelerating time to science using CRADLE: a framework for materials data science</a>
+          <span class="a">A. Nihar, T. G. Ciardi, R. Chawla, <span class="me">O. Akanbi</span>, V. Chaudhary, Y. Wu, R. H. French</span>
+          <span class="v"><em>IEEE 30th International Conference on High Performance Computing, Data, and Analytics (HiPC)</em>, Goa, India <span class="note">Best paper nominee</span></span></div></li>
+      </ul>
+
+      <h3>Book chapters, book and thesis</h3>
+      <ul class="pubs">
+        <li><span class="yr">2026</span><div>
+          <a class="t" href="https://doi.org/10.5772/intechopen.1014877">Perspective chapter: integrating multimodal data for sustainable agroecosystem analysis</a>
+          <span class="a"><span class="me">O. D. Akanbi</span>, V. S. Mandayam, H. L. Schreiber, Y. Wu, J. M. Yarus, E. I. Barcelos, R. H. French</span>
+          <span class="v">IntechOpen</span></div></li>
+        <li><span class="yr">2025</span><div>
+          <a class="t" href="https://doi.org/10.5772/intechopen.115675">Geostatistical modeling with gstlearn: a high-performance solution for R and Python</a>
+          <span class="a"><span class="me">O. D. Akanbi</span>, D. Renard, F. Ors, J. M. Yarus</span>
+          <span class="v">IntechOpen</span></div></li>
+        <li><span class="yr">2024</span><div>
+          <a class="t" href="https://doi.org/10.21203/rs.3.rs-4541840/v1">Harnessing satellite imagery and geospatial analysis for sustainable nutrient management in agricultural systems</a>
+          <span class="a"><span class="me">O. D. Akanbi</span>, D. C. Bhuvanagiri, E. I. Barcelos, B. G. Hernandez, J. M. Yarus, R. H. French</span>
+          <span class="v">Preprint; in press at <em>MRS Advances</em></span></div></li>
+        <li><span class="yr">2023</span><div>
+          <span class="t">C Programming for Engineers: A Practical Guide, from Basics to Advanced Concepts</span>
+          <span class="a">O. Abegunde, A. A. Ibikunle, <span class="me">O. D. Akanbi</span></span>
+          <span class="v">Amazon KDP</span></div></li>
+        <li><span class="yr">M.S.</span><div>
+          <a class="t" href="http://rave.ohiolink.edu/etdc/view?acc_num=case1699536369560882">Leveraging multimodal data for geospatiotemporal analytics</a>
+          <span class="a"><span class="me">O. D. Akanbi</span></span>
+          <span class="v">Master's thesis, Case Western Reserve University</span></div></li>
+      </ul>
+      <p style="margin-top:1.25rem">The complete, current list is on <a href="https://scholar.google.com/citations?user=FeTBLwkAAAAJ">Google Scholar</a> and <a href="https://orcid.org/0000-0001-7719-2619">ORCID</a>.</p>
+    </section>
+
+    <section id="software">
+      <h2>Software</h2>
+      <div class="tools">
+        <div class="tool">
+          <h3>manureshed</h3>
+          <p class="kind">R package on CRAN</p>
+          <p>Spatiotemporal nutrient balance analysis across agricultural and municipal systems. Classifies watersheds as nutrient sources or sinks and plans redistribution between them.</p>
+          <p class="links"><a href="https://CRAN.R-project.org/package=manureshed">CRAN</a><a href="https://exelegch.github.io/manureshed-docs/">Documentation</a><a href="https://github.com/cwru-sdle/manureshed">Source code</a></p>
+        </div>
+        <div class="tool">
+          <h3>geospatialsuite</h3>
+          <p class="kind">R package on CRAN</p>
+          <p>A toolkit for geospatiotemporal analysis: vegetation indices, spatial joins, raster visualization, and ready-made workflows for agriculture and water quality.</p>
+          <p class="links"><a href="https://CRAN.R-project.org/package=geospatialsuite">CRAN</a><a href="https://exelegch.github.io/geospatialsuite-docs/">Documentation</a><a href="https://github.com/cwru-sdle/geospatialsuite">Source code</a><a href="https://doi.org/10.21105/joss.09536">Paper</a></p>
+        </div>
+        <div class="tool">
+          <h3>FAIRmaterials</h3>
+          <p class="kind">R package on CRAN and Python package on PyPI; contributor</p>
+          <p>Ontology tools that make materials data findable, accessible, interoperable and reusable. Developed by a large team at the SDLE Research Center.</p>
+          <p class="links"><a href="https://cran.r-project.org/package=FAIRmaterials">CRAN</a><a href="https://pypi.org/project/fairmaterials/">PyPI</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="datasets">
+      <h2>Datasets</h2>
+      <p>Open datasets on the Open Science Framework, each with a DOI.</p>
+      <ul class="plain">
+        <li><span class="yr">2025</span><div><a href="https://doi.org/10.17605/OSF.IO/G39XA">Towards circular nutrient economies: an integrated manureshed framework</a></div></li>
+        <li><span class="yr">2025</span><div><a href="https://doi.org/10.17605/OSF.IO/3SHGK">Nitrogen manureshed classifications</a></div></li>
+        <li><span class="yr">2025</span><div><a href="https://doi.org/10.17605/OSF.IO/3TU2G">Wastewater treatment plant phosphorus sources</a></div></li>
+        <li><span class="yr">2025</span><div><a href="https://doi.org/10.17605/OSF.IO/ZK42H">Wastewater treatment plant nitrogen sources</a></div></li>
+        <li><span class="yr">2024</span><div><a href="https://doi.org/10.17605/OSF.IO/UKT7F">Geospatial modeling of soil nitrogen distribution</a></div></li>
+        <li><span class="yr">2023</span><div><a href="https://doi.org/10.17605/OSF.IO/Z6CVH">Multiscale geospatial analysis of crop growth, nutrient distribution and hydrological dynamics</a></div></li>
+      </ul>
+    </section>
+
+    <section id="awards">
+      <h2>Awards</h2>
+      <ul class="plain">
+        <li><span class="yr">2022&ndash;2026</span><div>John O. Tucker '49 Alumni Award<small>Case Western Reserve University</small></div></li>
+        <li><span class="yr">2024</span><div>Best 3-page Poster Paper Award<small>IEEE International Conference on Big Data, among 116 accepted papers</small></div></li>
+        <li><span class="yr">2024</span><div>Case Advancement Fellow<small>Case Western Reserve University</small></div></li>
+        <li><span class="yr">2024</span><div>Freedman Fellowship Awards, student and professor categories<small>First recipient recognized in both categories</small></div></li>
+        <li><span class="yr">2024</span><div>Elected Full Member<small>Sigma Xi, The Scientific Research Honor Society</small></div></li>
+        <li><span class="yr">2023&ndash;2024</span><div>Dean's Award<small>Case Western Reserve University, for a perfect GPA in the M.S. program</small></div></li>
+        <li><span class="yr">2023</span><div>Best Paper Nominee<small>IEEE HiPC, top 3 of 174 submissions</small></div></li>
+        <li><span class="yr">2023</span><div>First Place Award<small>NSF ERC CASFER Annual Symposium poster competition</small></div></li>
+      </ul>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching and service</h2>
+      <p>I co-developed <a href="https://www.coursera.org/specializations/geospatial-geostatistical-modeling">Practical Geospatial Geostatistical Modeling</a>, a three-course Coursera specialization from Case Western Reserve University, and I assist in teaching two graduate data science courses there: Exploratory Data Analysis (DSCI 451) and Statistical Learning, Modeling and Prediction (DSCI 453).</p>
+      <p>I lead the CASFER geospatial research team and mentor graduate, undergraduate and high school students. Since 2023 I have also run a remote coding bootcamp in artificial intelligence and data science for undergraduate students in Nigeria.</p>
+      <p>I review for journals including the International Journal of Digital Earth and Environmental Monitoring and Assessment, and I have chaired a session at the World Congress on AI in Materials and Manufacturing.</p>
+    </section>
+
+    <section id="news">
+      <h2>In the news</h2>
+      <ul class="plain">
+        <li><span class="yr">2025</span><div><a href="https://www.miragenews.com/researcher-leverages-tech-for-sustainable-1467995/">Researcher profile carried by Mirage News</a><small>Mirage News</small></div></li>
+        <li><span class="yr">2025</span><div><a href="https://case.edu/news/meet-researcher-using-advanced-computing-support-sustainable-agriculture">Meet a researcher using advanced computing to support sustainable agriculture</a><small>Case Western Reserve University</small></div></li>
+        <li><span class="yr">2025</span><div><a href="https://case.edu/news/phd-candidate-uses-freedman-fellowship-integrate-data-and-advance-sustainable-agriculture">PhD candidate uses Freedman Fellowship to integrate data and advance sustainable agriculture</a><small>Case Western Reserve University</small></div></li>
+        <li><span class="yr">2024</span><div><a href="https://punchng.com/from-humble-beginnings-to-global-impact-the-inspiring-journey-of-nigerian-tech-innovator/">From humble beginnings to global impact: the inspiring journey of Nigerian tech innovator</a><small>Punch, Nigeria</small></div></li>
+        <li><span class="yr">2024</span><div><a href="https://thenationonlineng.net/author/olatunde-david-akanbi/">Articles in The Nation</a><small>The Nation, Nigeria</small></div></li>
+        <li><span class="yr">2023</span><div><a href="https://case.edu/news/cwru-brings-home-first-and-third-place-casfer-symposiums-poster-competition">CWRU brings home first and third place at CASFER Symposium's poster competition</a><small>Case Western Reserve University</small></div></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Olatunde David Akanbi, Cleveland, Ohio. Find me on <a href="https://linkedin.com/in/oakanbid">LinkedIn</a>, <a href="https://github.com/Exelegch">GitHub</a>, <a href="https://scholar.google.com/citations?user=FeTBLwkAAAAJ">Google Scholar</a> and <a href="https://orcid.org/0000-0001-7719-2619">ORCID</a>.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+// Hero: an invented landscape drawn as satellite pixels (soil to crop), with a river.
+(function () {
+  var svg = document.getElementById('field');
+  var NS = 'http://www.w3.org/2000/svg';
+  var cols = 48, rows = 15, size = 20;
+  var seed = 7;
+  function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var gw = 9, gh = 5, grid = [];
+  for (var i = 0; i < gw * gh; i++) grid.push(rand());
+  function smooth(t) { return t * t * (3 - 2 * t); }
+  function noise(x, y) {
+    var gx = x / cols * (gw - 1), gy = y / rows * (gh - 1);
+    var x0 = Math.floor(gx), y0 = Math.floor(gy);
+    var x1 = Math.min(x0 + 1, gw - 1), y1 = Math.min(y0 + 1, gh - 1);
+    var tx = smooth(gx - x0), ty = smooth(gy - y0);
+    var a = grid[y0 * gw + x0], b = grid[y0 * gw + x1], c = grid[y1 * gw + x0], d = grid[y1 * gw + x1];
+    return (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty;
+  }
+  var ramp = ['#B8862B', '#C9A24A', '#D8C77A', '#B9CF8A', '#8DBA6E', '#5E9C57', '#3F7D4E', '#2B6341'];
+  var water = ['#1F6F8B', '#2A83A0'];
+  for (var y = 0; y < rows; y++) {
+    for (var x = 0; x < cols; x++) {
+      var riverY = rows * 0.5 + Math.sin(x / 5.2) * 3.1 + Math.sin(x / 2.3) * 1.1;
+      var isWater = Math.abs(y - riverY) < 0.75;
+      var v = noise(x, y) + (rand() - 0.5) * 0.14;
+      v = Math.max(0, Math.min(0.999, (v - 0.18) * 1.5));
+      var r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', x * size);
+      r.setAttribute('y', y * size);
+      r.setAttribute('width', size - 1);
+      r.setAttribute('height', size - 1);
+      r.setAttribute('fill', isWater ? water[(x + y) % 2] : ramp[Math.floor(v * ramp.length)]);
+      svg.appendChild(r);
+    }
+  }
+})();
+
+// Mark the section in view in the side navigation.
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var links = {};
+  document.querySelectorAll('.rail nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        Object.keys(links).forEach(function (k) { links[k].classList.remove('here'); });
+        links[e.target.id].classList.add('here');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>
